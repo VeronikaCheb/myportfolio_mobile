@@ -1,3 +1,5 @@
+[![CI](https://github.com/VeronikaCheb/myportfolio_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/VeronikaCheb/myportfolio_mobile/actions/workflows/main.yaml)
+
 # myportfolio_mobile
 
 A new Flutter project.
@@ -107,3 +109,21 @@ For example, if the "Role / Position" field is empty or just spaces, the validat
 Just using an input widget or setting the keyboard type (like `TextInputType.url`) is not enough because the user can leave the field empty or paste garbage. The `validator` is the only thing that actually checks the content before saving and enforces the rules.
 
 AI Disclosure: I used AI to help me figure out how to structure of folders and combine paths. I manually tested the form in Chrome, made sure the error messages appeared correctly, and fixed the styling to match my portfolio colors. Also I discussed questions with AI.
+
+### Assignment 9
+
+The Experience section uses public GET and authenticated POST requests to the Django REST API. Projects remain outside this integration.
+
+#### Reflective Questions
+
+1. JsonSerializable keeps JSON conversion separate from widgets and maps Dart camelCase to the API's snake_case. For example, `endedAt` becomes `ended_at`. JsonKey with includeToJson false excludes server-assigned IDs and read-only star fields from POST requests, preventing invalid or unnecessary data from being sent.
+
+2. build() can run many times. Initializing the Future in initState() prevents repeated HTTP calls on every rebuild. ApiException preserves the status code and distinguishes request failures from empty results, enabling Retry and reauthentication on HTTP 401.
+
+3. SessionAuthentication uses browser cookies and CSRF protection for unsafe requests. TokenAuthentication sends a token in the Authorization header, which fits the mobile client without browser session management. Keeping both allows Django's web interface and the mobile client to coexist.
+
+4. The build job uses very_good_workflows for dependency setup, code generation, formatting checks, static analysis, and tests with coverage. The build_apk job depends on build and produces a downloadable release APK. Generated files are ignored because they can be recreated from the model classes; CI regenerates them before analysis and compilation.
+
+#### AI Disclosure
+
+I used ChatGPT to understand theory and answer questions and create experience.g.dart, because I had errors on my laptop.

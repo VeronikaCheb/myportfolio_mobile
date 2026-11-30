@@ -47,6 +47,12 @@ class ExperienceDetailScreen extends StatelessWidget {
                   ? 'Status: Ongoing'
                   : 'Ended: ${experience.endedAt}',
             ),
+            const SizedBox(height: 12),
+            Text('Stars: ${experience.starCount}'),
+            Text('Starred: ${experience.isStarred ? "Yes" : "No"}'),
+            Text('Starred by: ${experience.starredByNames}'),
+            Text('Image URL: ${experience.thumbnail ?? "Not provided"}'),
+            Text('ID: ${experience.id ?? "Unknown"}'),
           ],
         ),
       ),

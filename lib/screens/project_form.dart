@@ -171,7 +171,10 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                           context: context,
                           builder: (context) {
                             return AlertDialog(
-                              title: const Text('Project added successfully!'),
+                              title: const Text('Project preview (local only)'),
+                              content: Text(
+                                '$_projectName\n$_description\n$_category\n$_technologies\n$_projectLink',
+                              ),
                               actions: [
                                 TextButton(
                                   child: const Text('OK'),

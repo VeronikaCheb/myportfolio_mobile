@@ -92,6 +92,9 @@ class _ExperienceFormPageState
       if (!mounted) return;
 
       if (e.statusCode == 401) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Session expired. Please log in again.')),
+        );
         await auth.logout();
 
         if (!mounted) return;
@@ -100,7 +103,7 @@ class _ExperienceFormPageState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Failed to save: ${e.statusCode} ${e.message}',
+              'Failed to save: ${e.statusCode}',
             ),
           ),
         );
